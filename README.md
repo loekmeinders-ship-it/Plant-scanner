@@ -103,7 +103,7 @@ pnpm typecheck   # tsc --noEmit
 Dit project wordt stapsgewijs opgebouwd. Voortgang:
 
 - [x] Stap 1 — Project setup: Next.js + Tailwind + Supabase client + SQL-migraties
-- [ ] Stap 2 — Auth-flow (login/registreren)
+- [x] Stap 2 — Auth-flow (login/registreren)
 - [ ] Stap 3 — Scan-pagina + PlantNet-integratie
 - [ ] Stap 4 — Mijn Tuin + Diagnose
 - [ ] Stap 5 — Styling-polish + Instellingen
