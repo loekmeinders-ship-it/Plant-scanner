@@ -68,7 +68,7 @@ export function LoginForm({
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
         />
       </div>
 
@@ -87,7 +87,7 @@ export function LoginForm({
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
         />
       </div>
 

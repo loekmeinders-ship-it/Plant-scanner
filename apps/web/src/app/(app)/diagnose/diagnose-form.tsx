@@ -111,7 +111,7 @@ export function DiagnoseForm({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={result.imageUrl}
-            alt=""
+            alt="Geselecteerde foto van de plant"
             className="h-64 w-full rounded-lg object-cover"
           />
         ) : null}
@@ -145,7 +145,7 @@ export function DiagnoseForm({
           required
           value={category}
           onChange={(event) => setCategory(event.target.value)}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
         >
           <option value="">Kies een symptoom…</option>
           {SYMPTOM_OPTIONS.map((option) => (
@@ -166,7 +166,7 @@ export function DiagnoseForm({
             name="plantId"
             value={plantId}
             onChange={(event) => setPlantId(event.target.value)}
-            className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none"
+            className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
           >
             <option value="">Geen</option>
             {plants.map((plant) => (
@@ -194,7 +194,7 @@ export function DiagnoseForm({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={previewUrl}
-            alt=""
+            alt="Geselecteerde foto van de plant"
             className="mt-2 h-40 w-full rounded-lg object-cover"
           />
         ) : null}

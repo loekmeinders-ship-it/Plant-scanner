@@ -152,7 +152,7 @@ export function ScanForm(): React.ReactElement {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={state.previewUrl}
-            alt=""
+            alt="Geselecteerde foto van de plant"
             className="h-64 w-full rounded-lg object-cover"
           />
           <div
@@ -174,7 +174,7 @@ export function ScanForm(): React.ReactElement {
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={state.previewUrl}
-              alt=""
+              alt="Geselecteerde foto van de plant"
               className="h-64 w-full rounded-lg object-cover"
             />
           ) : null}

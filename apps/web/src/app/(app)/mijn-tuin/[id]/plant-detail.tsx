@@ -152,7 +152,7 @@ export function PlantDetail({
             setNotes(event.target.value);
             setNotesState("idle");
           }}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-base focus:border-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
         />
         <div className="flex items-center gap-3">
           <button

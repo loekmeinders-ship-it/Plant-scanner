@@ -8,10 +8,21 @@ tuin bij en krijg advies bij plantproblemen.
 ```
 .
 ├── apps/
-│   └── web/                 # Next.js 14 app (App Router, TypeScript, Tailwind)
-│       ├── src/app/         # Routes en API-routes
-│       ├── src/lib/         # Supabase clients, helpers
-│       └── src/types/       # Gedeelde TypeScript-types (o.a. database.ts)
+│   └── web/                     # Next.js 14 app (App Router, TypeScript, Tailwind)
+│       ├── src/app/
+│       │   ├── (app)/           # Beveiligde pagina's, delen de bottom nav
+│       │   │   ├── page.tsx           # Home (/)
+│       │   │   ├── scan/              # /scan
+│       │   │   ├── mijn-tuin/         # /mijn-tuin, /mijn-tuin/[id]
+│       │   │   ├── diagnose/          # /diagnose
+│       │   │   └── instellingen/      # /instellingen
+│       │   ├── login/, registreren/   # Publieke auth-pagina's (geen bottom nav)
+│       │   ├── auth/callback/         # E-mailbevestiging (Supabase Auth redirect)
+│       │   └── api/                   # Server routes (auth, identify, diagnose, plants, profile, account)
+│       ├── src/components/      # Gedeelde client components (bottom nav, uitlogknop)
+│       ├── src/lib/             # Supabase clients, PlantNet client, diagnose-regels, helpers
+│       ├── src/types/           # Gedeelde TypeScript-types (o.a. database.ts)
+│       └── src/middleware.ts    # Sessie-refresh + route-bescherming
 ├── supabase/
 │   └── migrations/          # SQL-migraties voor het Postgres-schema + RLS
 ├── pnpm-workspace.yaml
@@ -20,6 +31,9 @@ tuin bij en krijg advies bij plantproblemen.
 
 Eén app, opgezet als pnpm workspace zodat er later probleemloos gedeelde
 packages (bijv. een Capacitor-wrapper) naast `apps/web` bij kunnen komen.
+De map `(app)` is een Next.js *route group*: beïnvloedt de URL's niet, maar
+laat alle beveiligde pagina's een gedeelde layout (met bottom nav) delen
+zonder dat die op de auth-pagina's verschijnt.
 
 ## Tech stack
 
@@ -28,6 +42,21 @@ packages (bijv. een Capacitor-wrapper) naast `apps/web` bij kunnen komen.
 - **Backend**: Supabase (Postgres, Auth, Storage, Row Level Security)
 - **Plantherkenning**: [PlantNet API](https://my.plantnet.org/)
 - **Package manager**: pnpm
+
+## Pagina's
+
+| Route | Beschrijving |
+|---|---|
+| `/login`, `/registreren` | Inloggen / account aanmaken via Supabase Auth |
+| `/` | Home: welkom, aantal planten in je tuin, snelkoppelingen |
+| `/scan` | Foto maken/kiezen → PlantNet-herkenning → resultaat + "Toevoegen aan Mijn Tuin" |
+| `/mijn-tuin` | Grid van opgeslagen planten (zoeken/filteren) + tab "Fotogeschiedenis" (alle scans) |
+| `/mijn-tuin/[id]` | Detail: foto, notities bewerken, toevoegen aan tuin, verwijderen |
+| `/diagnose` | Foto (optioneel) + symptoomcategorie → regelgebaseerd advies, opgeslagen bij gebruiker (en evt. plant) |
+| `/instellingen` | Naam bewerken, uitloggen, account verwijderen |
+
+Navigatie gebeurt via een bottom nav (Home, Diagnose, Scan, Mijn Tuin, Meer)
+die op alle pagina's hierboven zichtbaar is, behalve tijdens inloggen/registreren.
 
 ## Vereisten
 
@@ -103,10 +132,24 @@ pnpm typecheck   # tsc --noEmit
 
 ## Status
 
-Dit project wordt stapsgewijs opgebouwd. Voortgang:
+Dit project is stapsgewijs opgebouwd:
 
 - [x] Stap 1 — Project setup: Next.js + Tailwind + Supabase client + SQL-migraties
 - [x] Stap 2 — Auth-flow (login/registreren)
 - [x] Stap 3 — Scan-pagina + PlantNet-integratie
 - [x] Stap 4 — Mijn Tuin + Diagnose
-- [ ] Stap 5 — Styling-polish + Instellingen
+- [x] Stap 5 — Styling-polish + bottom nav + Instellingen
+
+Alle code is getypecheckt, gelint en gebuild (`pnpm typecheck && pnpm lint
+&& pnpm build`), en de auth-/route-bescherming is doorgetest tegen een
+niet-bestaand Supabase-project (om te controleren dat netwerkfouten netjes
+worden afgehandeld in plaats van de app te laten crashen). Er is nog **niet**
+getest tegen een echt Supabase-project met echte PlantNet-key — doe dat als
+volgt voordat je de app in gebruik neemt:
+
+1. Vul `apps/web/.env.local` met je eigen Supabase- en PlantNet-waarden
+   (zie hierboven).
+2. Draai de drie migraties in `supabase/migrations/` op dat project.
+3. `pnpm dev` en loop het volledige pad langs: registreren → bevestigen
+   (indien e-mailbevestiging aanstaat) → inloggen → scannen → opslaan in
+   Mijn Tuin → diagnose → instellingen.
