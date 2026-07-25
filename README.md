@@ -108,5 +108,5 @@ Dit project wordt stapsgewijs opgebouwd. Voortgang:
 - [x] Stap 1 — Project setup: Next.js + Tailwind + Supabase client + SQL-migraties
 - [x] Stap 2 — Auth-flow (login/registreren)
 - [x] Stap 3 — Scan-pagina + PlantNet-integratie
-- [ ] Stap 4 — Mijn Tuin + Diagnose
+- [x] Stap 4 — Mijn Tuin + Diagnose
 - [ ] Stap 5 — Styling-polish + Instellingen
