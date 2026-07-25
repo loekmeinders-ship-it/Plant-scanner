@@ -23,34 +23,37 @@ export type Database = {
         Row: {
           id: string;
           user_id: string;
-          common_name: string | null;
-          scientific_name: string | null;
-          image_url: string | null;
-          confidence: number | null;
+          common_name: string;
+          scientific_name: string;
+          image_url: string;
+          confidence: number;
           location: string | null;
           notes: string | null;
+          saved: boolean;
           created_at: string;
         };
         Insert: {
           id?: string;
           user_id: string;
-          common_name?: string | null;
-          scientific_name?: string | null;
-          image_url?: string | null;
-          confidence?: number | null;
+          common_name: string;
+          scientific_name: string;
+          image_url: string;
+          confidence: number;
           location?: string | null;
           notes?: string | null;
+          saved?: boolean;
           created_at?: string;
         };
         Update: {
           id?: string;
           user_id?: string;
-          common_name?: string | null;
-          scientific_name?: string | null;
-          image_url?: string | null;
-          confidence?: number | null;
+          common_name?: string;
+          scientific_name?: string;
+          image_url?: string;
+          confidence?: number;
           location?: string | null;
           notes?: string | null;
+          saved?: boolean;
           created_at?: string;
         };
         Relationships: [
@@ -68,27 +71,27 @@ export type Database = {
           id: string;
           user_id: string;
           plant_id: string | null;
-          symptom_description: string | null;
+          symptom_description: string;
           image_url: string | null;
-          advice: string | null;
+          advice: string;
           created_at: string;
         };
         Insert: {
           id?: string;
           user_id: string;
           plant_id?: string | null;
-          symptom_description?: string | null;
+          symptom_description: string;
           image_url?: string | null;
-          advice?: string | null;
+          advice: string;
           created_at?: string;
         };
         Update: {
           id?: string;
           user_id?: string;
           plant_id?: string | null;
-          symptom_description?: string | null;
+          symptom_description?: string;
           image_url?: string | null;
-          advice?: string | null;
+          advice?: string;
           created_at?: string;
         };
         Relationships: [

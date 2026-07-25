@@ -54,6 +54,9 @@ pnpm install
    - `0002_storage.sql` — private storage bucket `plant-photos` (met RLS,
      elke gebruiker heeft alleen toegang tot bestanden onder zijn eigen
      `<user_id>/...`-map) voor scan- en diagnosefoto's.
+   - `0003_plants_saved_flag.sql` — kolom `plants.saved`: elke scan wordt
+     direct opgeslagen (voor "Fotogeschiedenis"), `saved = true` betekent
+     dat de plant ook echt in "Mijn Tuin" staat.
 3. Haal de volgende waarden op via **Project Settings → API**:
    - Project URL
    - `anon` `public` key
@@ -104,6 +107,6 @@ Dit project wordt stapsgewijs opgebouwd. Voortgang:
 
 - [x] Stap 1 — Project setup: Next.js + Tailwind + Supabase client + SQL-migraties
 - [x] Stap 2 — Auth-flow (login/registreren)
-- [ ] Stap 3 — Scan-pagina + PlantNet-integratie
+- [x] Stap 3 — Scan-pagina + PlantNet-integratie
 - [ ] Stap 4 — Mijn Tuin + Diagnose
 - [ ] Stap 5 — Styling-polish + Instellingen
