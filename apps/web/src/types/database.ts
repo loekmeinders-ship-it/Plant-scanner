@@ -111,6 +111,32 @@ export type Database = {
           },
         ];
       };
+      scan_usage: {
+        Row: {
+          user_id: string;
+          usage_date: string;
+          count: number;
+        };
+        Insert: {
+          user_id: string;
+          usage_date: string;
+          count?: number;
+        };
+        Update: {
+          user_id?: string;
+          usage_date?: string;
+          count?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "scan_usage_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;

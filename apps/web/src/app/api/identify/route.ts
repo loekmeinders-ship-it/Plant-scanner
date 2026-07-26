@@ -1,9 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { identifyPlant, type PlantNetIdentifyResult } from "@/lib/plantnet/client";
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+// PlantNet's free tier is a shared daily quota across the whole app. This
+// caps how much of it a single user can burn through in one day.
+const DAILY_SCAN_LIMIT = 10;
 const MIME_EXTENSIONS: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -75,6 +79,26 @@ export async function POST(request: Request): Promise<NextResponse> {
       return NextResponse.json({ error: "Niet ingelogd." }, { status: 401 });
     }
 
+    const admin = createAdminClient();
+    const today = new Date().toISOString().slice(0, 10);
+
+    const { data: usage } = await admin
+      .from("scan_usage")
+      .select("count")
+      .eq("user_id", user.id)
+      .eq("usage_date", today)
+      .maybeSingle();
+
+    const scansToday = usage?.count ?? 0;
+    if (scansToday >= DAILY_SCAN_LIMIT) {
+      return NextResponse.json(
+        {
+          error: `Je hebt het maximale aantal scans voor vandaag (${DAILY_SCAN_LIMIT}) bereikt. Probeer het morgen opnieuw.`,
+        },
+        { status: 429 },
+      );
+    }
+
     let formData: FormData;
     try {
       formData = await request.formData();
@@ -108,6 +132,13 @@ export async function POST(request: Request): Promise<NextResponse> {
     const imageBuffer = Buffer.from(await file.arrayBuffer());
 
     const identifyResult = await identifyPlant(imageBuffer, file.type);
+
+    // Count this attempt against the daily cap regardless of outcome: a
+    // failed PlantNet call still consumed a unit of the shared quota.
+    await admin.from("scan_usage").upsert(
+      { user_id: user.id, usage_date: today, count: scansToday + 1 },
+      { onConflict: "user_id,usage_date" },
+    );
 
     if (!identifyResult.ok) {
       const failure = FAILURE_MESSAGES[identifyResult.reason];
