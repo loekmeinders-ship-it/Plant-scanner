@@ -2,7 +2,14 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseAnonKey, getSupabaseUrl } from "@/lib/supabase/env";
 
-const PUBLIC_PATH_PREFIXES = ["/login", "/registreren", "/auth/", "/api/auth/"];
+const PUBLIC_PATH_PREFIXES = [
+  "/login",
+  "/registreren",
+  "/privacy",
+  "/voorwaarden",
+  "/auth/",
+  "/api/auth/",
+];
 
 function isPublicPath(pathname: string): boolean {
   return PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix));

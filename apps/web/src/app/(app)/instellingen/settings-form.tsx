@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { LogoutButton } from "@/components/logout-button";
@@ -145,6 +146,24 @@ export function SettingsForm({
       <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">
         <h2 className="text-sm font-medium text-gray-700">Account</h2>
         <LogoutButton />
+      </section>
+
+      <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">
+        <h2 className="text-sm font-medium text-gray-700">Juridisch</h2>
+        <div className="flex flex-col gap-1 text-sm">
+          <Link
+            href="/privacy"
+            className="font-medium text-primary-700 underline underline-offset-2"
+          >
+            Privacyverklaring
+          </Link>
+          <Link
+            href="/voorwaarden"
+            className="font-medium text-primary-700 underline underline-offset-2"
+          >
+            Gebruiksvoorwaarden
+          </Link>
+        </div>
       </section>
 
       <section className="flex flex-col gap-3 border-t border-gray-200 pt-6">

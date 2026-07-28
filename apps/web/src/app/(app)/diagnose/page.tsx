@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { DiagnoseForm } from "./diagnose-form";
 
 export const metadata: Metadata = {
-  title: "Diagnose - Plantenscanner",
+  title: "Diagnose - Plant-Identify",
 };
 
 export default async function DiagnosePage(): Promise<React.ReactElement> {

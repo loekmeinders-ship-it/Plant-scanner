@@ -4,7 +4,7 @@ import type { PlantListItem } from "@/types/plant";
 import { MijnTuinTabs } from "./mijn-tuin-tabs";
 
 export const metadata: Metadata = {
-  title: "Mijn Tuin - Plantenscanner",
+  title: "Mijn Tuin - Plant-Identify",
 };
 
 export default async function MijnTuinPage(): Promise<React.ReactElement> {

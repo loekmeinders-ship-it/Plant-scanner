@@ -2,7 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Plantenscanner",
+  title: {
+    default: "Plant-Identify",
+    template: "%s",
+  },
   description:
     "Herken planten, houd je tuin bij en diagnosticeer plantproblemen.",
 };

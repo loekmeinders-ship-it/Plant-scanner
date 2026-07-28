@@ -5,7 +5,7 @@ import type { PlantListItem } from "@/types/plant";
 import { PlantDetail } from "./plant-detail";
 
 export const metadata: Metadata = {
-  title: "Plant - Plantenscanner",
+  title: "Plant - Plant-Identify",
 };
 
 export default async function PlantDetailPage({

@@ -11,6 +11,7 @@ export function RegisterForm(): React.ReactElement {
   const [displayName, setDisplayName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmEmailSent, setConfirmEmailSent] = useState(false);
@@ -18,13 +19,21 @@ export function RegisterForm(): React.ReactElement {
   async function handleSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
     setError(null);
+
+    if (!agreedToTerms) {
+      setError(
+        "Ga akkoord met de privacyverklaring en gebruiksvoorwaarden om door te gaan.",
+      );
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
       const response = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password, displayName }),
+        body: JSON.stringify({ email, password, displayName, agreedToTerms }),
       });
       const result = (await response.json()) as RegisterResponse;
 
@@ -124,6 +133,36 @@ export function RegisterForm(): React.ReactElement {
         <span className="text-xs text-gray-500">Minimaal 6 tekens.</span>
       </div>
 
+      <div className="flex items-start gap-2">
+        <input
+          id="agreedToTerms"
+          name="agreedToTerms"
+          type="checkbox"
+          checked={agreedToTerms}
+          onChange={(event) => setAgreedToTerms(event.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-gray-300 text-primary-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1"
+        />
+        <label htmlFor="agreedToTerms" className="text-sm text-gray-600">
+          Ik ga akkoord met de{" "}
+          <Link
+            href="/privacy"
+            target="_blank"
+            className="font-medium text-primary-700 underline underline-offset-2"
+          >
+            privacyverklaring
+          </Link>{" "}
+          en{" "}
+          <Link
+            href="/voorwaarden"
+            target="_blank"
+            className="font-medium text-primary-700 underline underline-offset-2"
+          >
+            gebruiksvoorwaarden
+          </Link>
+          .
+        </label>
+      </div>
+
       {error ? (
         <p role="alert" className="text-sm text-red-600">
           {error}
@@ -132,7 +171,7 @@ export function RegisterForm(): React.ReactElement {
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || !agreedToTerms}
         className="rounded-lg bg-primary-600 px-4 py-2 font-medium text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {isSubmitting ? "Account aanmaken…" : "Registreren"}

@@ -6,6 +6,7 @@ interface RegisterRequestBody {
   email: string;
   password: string;
   displayName: string;
+  agreedToTerms: boolean;
 }
 
 function isRegisterRequestBody(value: unknown): value is RegisterRequestBody {
@@ -14,7 +15,8 @@ function isRegisterRequestBody(value: unknown): value is RegisterRequestBody {
     value !== null &&
     typeof (value as RegisterRequestBody).email === "string" &&
     typeof (value as RegisterRequestBody).password === "string" &&
-    typeof (value as RegisterRequestBody).displayName === "string"
+    typeof (value as RegisterRequestBody).displayName === "string" &&
+    typeof (value as RegisterRequestBody).agreedToTerms === "boolean"
   );
 }
 
@@ -43,6 +45,16 @@ export async function POST(request: Request): Promise<NextResponse> {
   if (body.password.length < 6) {
     return NextResponse.json(
       { error: "Wachtwoord moet minimaal 6 tekens bevatten." },
+      { status: 400 },
+    );
+  }
+
+  if (!body.agreedToTerms) {
+    return NextResponse.json(
+      {
+        error:
+          "Ga akkoord met de privacyverklaring en gebruiksvoorwaarden om door te gaan.",
+      },
       { status: 400 },
     );
   }

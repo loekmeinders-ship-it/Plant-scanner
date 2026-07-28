@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SettingsForm } from "./settings-form";
 
 export const metadata: Metadata = {
-  title: "Instellingen - Plantenscanner",
+  title: "Instellingen - Plant-Identify",
 };
 
 export default async function InstellingenPage(): Promise<React.ReactElement> {
